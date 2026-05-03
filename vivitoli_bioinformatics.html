@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Vivitoli × Bioinformatics</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --g1: #1E3320;
+  --g2: #2D4A2E;
+  --g3: #3D6B42;
+  --g4: #5A8F62;
+  --g5: #84B88A;
+  --g6: #B8D9BC;
+  --br1: #3B2314;
+  --br2: #5C3A20;
+  --br3: #8B5E38;
+  --br4: #B88050;
+  --be1: #F5EDD8;
+  --be2: #FAF5E9;
+  --be3: #FDF9F2;
+  --gold: #C8A84B;
+  --ink: #1A1208;
+  --mute: #6B5B45;
+  --ff-head: 'Fraunces', serif;
+  --ff-body: 'Instrument Sans', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--be3);
+  font-family: var(--ff-body);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* ── NAV ─────────────────────────────── */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:100;
+  background: rgba(30,51,32,0.95);
+  backdrop-filter: blur(12px);
+  display: flex; align-items:center; justify-content:space-between;
+  padding: 14px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.nav-logo {
+  font-family: var(--ff-head);
+  font-size: 16px;
+  color: var(--be1);
+  font-style: italic;
+}
+.nav-logo span { color: var(--gold); }
+.nav-links { display:flex; gap:6px; }
+.nav-links a {
+  font-size:10px; font-weight:600;
+  letter-spacing:0.1em; text-transform:uppercase;
+  color:rgba(255,255,255,0.5);
+  text-decoration:none;
+  padding:6px 10px;
+  border-radius:100px;
+  transition:all 0.2s;
+}
+.nav-links a:hover { color:var(--be1); background:rgba(255,255,255,0.08); }
+
+/* ── HERO ────────────────────────────── */
+.hero {
+  min-height: 100vh;
+  background: linear-gradient(155deg, var(--g1) 0%, #152817 40%, var(--br1) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 24px 52px;
+  position: relative;
+  overflow: hidden;
+  padding-top: 60px;
+}
+
+.hero-bg {
+  position:absolute; inset:0; pointer-events:none;
+  background:
+    radial-gradient(ellipse 80% 60% at 90% 10%, rgba(90,143,98,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 80% at 10% 90%, rgba(184,128,80,0.08) 0%, transparent 60%);
+}
+
+/* DNA helix decoration */
+.dna-wrap {
+  position:absolute; right:-20px; top:60px; width:120px; height:280px;
+  opacity:0.12; pointer-events:none;
+}
+.dna-wrap svg { width:100%; height:100%; }
+
+.hero-eyebrow {
+  display:inline-flex; align-items:center; gap:8px;
+  background: rgba(200,168,75,0.15);
+  border: 1px solid rgba(200,168,75,0.3);
+  border-radius:100px;
+  padding:6px 14px;
+  font-size:10px; font-weight:600;
+  letter-spacing:0.15em; text-transform:uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+  width:fit-content;
+}
+
+.hero-headline {
+  font-family: var(--ff-head);
+  font-size: 48px;
+  font-weight: 900;
+  line-height: 0.95;
+  color: var(--be2);
+  margin-bottom: 6px;
+}
+.hero-headline em { color: var(--gold); font-style:italic; }
+.hero-headline .sub { font-size:28px; font-weight:300; opacity:0.5; display:block; margin-top:6px; }
+
+.hero-desc {
+  font-size: 13px;
+  color: rgba(245,237,216,0.55);
+  line-height: 1.75;
+  max-width:300px;
+  margin: 18px 0 32px;
+}
+
+.hero-chips { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:32px; }
+.hero-chip {
+  background: rgba(255,255,255,0.07);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:100px;
+  padding:6px 14px;
+  font-size:11px; font-weight:500;
+  color:rgba(255,255,255,0.7);
+}
+
+.hero-stats { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.stat-card {
+  background: rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:16px;
+  padding:16px;
+}
+.stat-num {
+  font-family:var(--ff-head);
+  font-size:26px; font-weight:900;
+  color:var(--gold);
+  line-height:1;
+  margin-bottom:4px;
+}
+.stat-label { font-size:10px; color:rgba(255,255,255,0.4); letter-spacing:0.08em; text-transform:uppercase; }
+
+/* ── SECTION COMMON ─────────────────── */
+.section { padding:52px 24px 40px; }
+
+.s-eyebrow {
+  display:inline-flex; align-items:center; gap:6px;
+  font-size:10px; font-weight:600;
+  letter-spacing:0.18em; text-transform:uppercase;
+  color:var(--g4); margin-bottom:10px;
+}
+.s-eyebrow::before { content:''; width:20px; height:2px; background:var(--g4); border-radius:1px; }
+
+.s-title {
+  font-family:var(--ff-head);
+  font-size:32px; font-weight:900;
+  line-height:1.05;
+  color:var(--g1);
+  margin-bottom:6px;
+}
+.s-title em { color:var(--br3); font-style:italic; }
+
+.s-sub { font-size:13px; color:var(--mute); line-height:1.7; margin-bottom:28px; }
+
+/* ── WHAT IS IT ─────────────────────── */
+.what-section { background: var(--be3); }
+
+.what-grid { display:flex; flex-direction:column; gap:14px; }
+
+.what-card {
+  background:white;
+  border-radius:18px;
+  padding:20px;
+  border:1px solid rgba(61,107,66,0.1);
+  display:flex; gap:14px; align-items:flex-start;
+  box-shadow:0 2px 16px rgba(30,51,32,0.06);
+}
+.what-icon {
+  width:44px; height:44px; border-radius:12px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:20px; flex-shrink:0;
+}
+.what-icon.green { background:rgba(61,107,66,0.1); }
+.what-icon.brown { background:rgba(139,94,56,0.1); }
+.what-icon.gold  { background:rgba(200,168,75,0.1); }
+
+.what-text h3 { font-size:14px; font-weight:600; color:var(--g1); margin-bottom:4px; }
+.what-text p  { font-size:12.5px; color:var(--mute); line-height:1.65; }
+
+/* ── INSPIRATION ────────────────────── */
+.inspo-section { background: var(--g1); }
+.inspo-section .s-eyebrow { color:var(--g5); }
+.inspo-section .s-eyebrow::before { background:var(--g5); }
+.inspo-section .s-title { color:var(--be1); }
+.inspo-section .s-sub { color:rgba(245,237,216,0.55); }
+
+.inspo-quote {
+  background: rgba(255,255,255,0.04);
+  border-left:3px solid var(--gold);
+  border-radius:0 16px 16px 0;
+  padding:20px;
+  margin-bottom:24px;
+}
+.inspo-quote p {
+  font-family:var(--ff-head);
+  font-size:17px;
+  font-style:italic;
+  color:var(--be1);
+  line-height:1.6;
+  margin-bottom:8px;
+}
+.inspo-quote cite {
+  font-size:11px;
+  color:var(--g5);
+  font-style:normal;
+  letter-spacing:0.1em;
+}
+
+.inspo-cards { display:flex; flex-direction:column; gap:14px; }
+.inspo-card {
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:18px;
+  padding:18px;
+}
+.inspo-card-head { display:flex; align-items:center; gap:12px; margin-bottom:10px; }
+.inspo-avatar {
+  width:40px; height:40px; border-radius:12px;
+  background:linear-gradient(135deg,var(--g3),var(--br3));
+  display:flex; align-items:center; justify-content:center;
+  font-size:16px; flex-shrink:0;
+}
+.inspo-card-head h4 { font-size:13px; font-weight:600; color:var(--be1); }
+.inspo-card-head p  { font-size:11px; color:var(--g5); }
+.inspo-card > p { font-size:12.5px; color:rgba(245,237,216,0.6); line-height:1.7; }
+
+/* ── SALARY ─────────────────────────── */
+.salary-section { background:var(--be2); }
+
+.salary-hero {
+  background:linear-gradient(135deg,var(--g2),var(--g1));
+  border-radius:24px;
+  padding:28px 22px;
+  margin-bottom:20px;
+  position:relative; overflow:hidden;
+}
+.salary-hero::after {
+  content:'₹';
+  position:absolute; right:-10px; top:-20px;
+  font-family:var(--ff-head);
+  font-size:140px; font-weight:900;
+  color:rgba(255,255,255,0.04);
+  line-height:1;
+}
+.sh-label { font-size:10px; color:rgba(255,255,255,0.5); letter-spacing:0.15em; text-transform:uppercase; margin-bottom:6px; }
+.sh-num {
+  font-family:var(--ff-head);
+  font-size:42px; font-weight:900;
+  color:var(--gold); line-height:1; margin-bottom:4px;
+}
+.sh-note { font-size:12px; color:rgba(255,255,255,0.5); margin-bottom:20px; }
+
+.salary-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.salary-tile {
+  background:rgba(255,255,255,0.07);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:14px;
+  padding:14px;
+}
+.salary-tile .tl { font-size:10px; color:rgba(255,255,255,0.4); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:4px; }
+.salary-tile .tv { font-size:15px; font-weight:600; color:var(--be1); }
+
+.salary-stages { display:flex; flex-direction:column; gap:10px; }
+.stage {
+  background:white;
+  border-radius:16px; padding:16px 18px;
+  display:flex; align-items:center; gap:14px;
+  border:1px solid rgba(61,107,66,0.1);
+  box-shadow:0 2px 12px rgba(30,51,32,0.05);
+}
+.stage-bar {
+  width:4px; height:44px; border-radius:2px; flex-shrink:0;
+}
+.stage-bar.entry { background:var(--g5); }
+.stage-bar.mid   { background:var(--g3); }
+.stage-bar.senior{ background:var(--g1); }
+.stage-bar.abroad{ background:var(--gold); }
+.stage h4 { font-size:13px; font-weight:600; color:var(--g1); margin-bottom:2px; }
+.stage p  { font-size:12px; color:var(--mute); }
+.stage .sv { margin-left:auto; font-family:var(--ff-head); font-size:15px; font-weight:700; color:var(--g2); white-space:nowrap; }
+
+/* ── ROADMAP ────────────────────────── */
+.roadmap-section { background:var(--be3); }
+
+.roadmap { display:flex; flex-direction:column; }
+.rm-step {
+  display:flex; gap:0; align-items:stretch;
+}
+.rm-left {
+  display:flex; flex-direction:column; align-items:center;
+  width:48px; flex-shrink:0;
+}
+.rm-num {
+  width:36px; height:36px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--ff-head); font-size:14px; font-weight:900;
+  color:white; flex-shrink:0; position:relative; z-index:1;
+}
+.rm-num.g { background:linear-gradient(135deg,var(--g3),var(--g2)); }
+.rm-num.br{ background:linear-gradient(135deg,var(--br3),var(--br2)); }
+.rm-num.go{ background:linear-gradient(135deg,var(--gold),#a07830); }
+
+.rm-vline {
+  width:2px; flex:1; min-height:20px;
+  background:linear-gradient(to bottom, var(--g5), transparent);
+  margin:4px 0;
+}
+.rm-step:last-child .rm-vline { display:none; }
+
+.rm-body {
+  flex:1; padding:0 0 28px 14px;
+}
+.rm-phase {
+  font-size:9px; font-weight:600;
+  letter-spacing:0.18em; text-transform:uppercase;
+  color:var(--g4); margin-bottom:4px;
+}
+.rm-title { font-size:16px; font-weight:600; color:var(--g1); margin-bottom:6px; }
+.rm-desc { font-size:12.5px; color:var(--mute); line-height:1.7; margin-bottom:10px; }
+.rm-tags { display:flex; gap:6px; flex-wrap:wrap; }
+.rm-tag {
+  background:rgba(61,107,66,0.1);
+  border-radius:100px;
+  padding:4px 10px;
+  font-size:10px; font-weight:500;
+  color:var(--g2);
+}
+.rm-tag.br { background:rgba(139,94,56,0.1); color:var(--br2); }
+
+/* ── SKILLS ─────────────────────────── */
+.skills-section { background:var(--g2); }
+.skills-section .s-eyebrow { color:var(--g5); }
+.skills-section .s-eyebrow::before { background:var(--g5); }
+.skills-section .s-title { color:var(--be1); }
+.skills-section .s-sub { color:rgba(245,237,216,0.55); }
+
+.skills-grid { display:flex; flex-direction:column; gap:10px; }
+.skill-row {
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.07);
+  border-radius:16px; padding:14px 16px;
+}
+.skill-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+.skill-name { font-size:13px; font-weight:600; color:var(--be1); }
+.skill-level { font-size:10px; font-weight:600; letter-spacing:0.1em; color:var(--g5); text-transform:uppercase; }
+.skill-bar-bg { height:5px; background:rgba(255,255,255,0.1); border-radius:3px; overflow:hidden; margin-bottom:6px; }
+.skill-bar-fill { height:100%; border-radius:3px; background:linear-gradient(90deg,var(--g4),var(--g5)); }
+.skill-sub { font-size:11px; color:rgba(245,237,216,0.4); }
+
+/* ── YOUTUBE ────────────────────────── */
+.yt-section { background:var(--be2); }
+
+.yt-cards { display:flex; flex-direction:column; gap:14px; }
+.yt-card {
+  background:white;
+  border-radius:18px; overflow:hidden;
+  border:1px solid rgba(61,107,66,0.1);
+  box-shadow:0 2px 16px rgba(30,51,32,0.06);
+}
+.yt-thumb {
+  background:linear-gradient(135deg,var(--g2),var(--br2));
+  height:90px;
+  display:flex; align-items:center; justify-content:center;
+  position:relative; overflow:hidden;
+}
+.yt-thumb::before {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(ellipse at 30% 50%, rgba(90,143,98,0.3),transparent 60%);
+}
+.yt-play {
+  width:44px; height:44px; border-radius:50%;
+  background:rgba(255,255,255,0.15);
+  border:2px solid rgba(255,255,255,0.3);
+  display:flex; align-items:center; justify-content:center;
+  font-size:16px; position:relative; z-index:1;
+}
+.yt-emoji { position:absolute; font-size:48px; opacity:0.15; right:16px; bottom:-8px; }
+.yt-info { padding:14px 16px; }
+.yt-channel { font-size:10px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--g4); margin-bottom:4px; }
+.yt-title { font-size:13.5px; font-weight:600; color:var(--g1); line-height:1.4; margin-bottom:6px; }
+.yt-desc { font-size:12px; color:var(--mute); line-height:1.6; margin-bottom:12px; }
+.yt-btn {
+  display:inline-flex; align-items:center; gap:6px;
+  background:var(--g2); color:var(--be1);
+  text-decoration:none;
+  padding:8px 16px; border-radius:100px;
+  font-size:11px; font-weight:600;
+  transition:all 0.2s;
+}
+.yt-btn:hover { background:var(--g3); }
+.yt-btn::before { content:'▶'; font-size:9px; }
+
+/* ── ALTERNATIVES ───────────────────── */
+.alt-section { background:var(--be3); }
+
+.alt-cards { display:flex; flex-direction:column; gap:12px; }
+.alt-card {
+  background:white;
+  border-radius:18px; padding:18px;
+  border:1px solid rgba(61,107,66,0.1);
+  box-shadow:0 2px 12px rgba(30,51,32,0.04);
+  display:flex; gap:14px; align-items:flex-start;
+}
+.alt-num {
+  font-family:var(--ff-head);
+  font-size:28px; font-weight:900;
+  color:rgba(61,107,66,0.12);
+  line-height:1; flex-shrink:0; width:32px;
+  margin-top:2px;
+}
+.alt-body {}
+.alt-title { font-size:14px; font-weight:600; color:var(--g1); margin-bottom:3px; }
+.alt-tag {
+  display:inline-block;
+  background:rgba(61,107,66,0.1);
+  color:var(--g3); font-size:10px; font-weight:600;
+  padding:2px 8px; border-radius:100px;
+  letter-spacing:0.08em; text-transform:uppercase;
+  margin-bottom:6px;
+}
+.alt-tag.br { background:rgba(139,94,56,0.1); color:var(--br3); }
+.alt-tag.go { background:rgba(200,168,75,0.1); color:#8a6a10; }
+.alt-desc { font-size:12.5px; color:var(--mute); line-height:1.65; }
+.alt-salary { margin-top:6px; font-size:12px; font-weight:600; color:var(--g2); }
+
+/* ── FOOTER ─────────────────────────── */
+footer {
+  background:var(--g1);
+  padding:48px 24px 56px;
+  text-align:center;
+}
+.foot-name {
+  font-family:var(--ff-head);
+  font-size:28px; font-weight:900;
+  color:var(--be1); margin-bottom:4px;
+}
+.foot-name em { color:var(--gold); font-style:italic; }
+.foot-from { font-size:11px; color:rgba(255,255,255,0.3); letter-spacing:0.15em; text-transform:uppercase; margin-bottom:20px; }
+.foot-msg { font-size:13px; color:rgba(255,255,255,0.45); line-height:1.8; max-width:280px; margin:0 auto 28px; }
+.foot-line { width:40px; height:2px; background:var(--gold); border-radius:1px; margin:0 auto 20px; }
+.foot-badge {
+  display:inline-flex; align-items:center; gap:6px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:100px; padding:8px 16px;
+  font-size:11px; color:rgba(255,255,255,0.4);
+}
+
+/* ── ANIMATIONS ─────────────────────── */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(30px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.fade-up { animation: fadeUp 0.6s ease both; }
+.delay-1 { animation-delay:0.1s; }
+.delay-2 { animation-delay:0.2s; }
+.delay-3 { animation-delay:0.3s; }
+.delay-4 { animation-delay:0.4s; }
+
+/* intersect observer reveal */
+.reveal { opacity:0; transform:translateY(24px); transition:opacity 0.6s ease, transform 0.6s ease; }
+.reveal.visible { opacity:1; transform:none; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo"><span>V</span>ivitoli</div>
+  <div class="nav-links">
+    <a href="#what">What</a>
+    <a href="#salary">Salary</a>
+    <a href="#roadmap">Roadmap</a>
+    <a href="#videos">Videos</a>
+    <a href="#alt">Alts</a>
+  </div>
+</nav>
+
+<!-- ══ HERO ══════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <!-- DNA SVG -->
+  <div class="dna-wrap">
+    <svg viewBox="0 0 100 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="white">
+        <path d="M20 0 Q80 35 20 70 Q80 105 20 140 Q80 175 20 210 Q80 245 20 280" stroke-width="1.5" fill="none"/>
+        <path d="M80 0 Q20 35 80 70 Q20 105 80 140 Q20 175 80 210 Q20 245 80 280" stroke-width="1.5" fill="none"/>
+        <line x1="20" y1="0" x2="80" y2="0" stroke-width="1"/>
+        <line x1="50" y1="17" x2="50" y2="17" stroke-width="2" stroke-linecap="round"/>
+        <line x1="20" y1="35" x2="80" y2="35" stroke-width="1"/>
+        <line x1="20" y1="70" x2="80" y2="70" stroke-width="1"/>
+        <line x1="20" y1="105" x2="80" y2="105" stroke-width="1"/>
+        <line x1="20" y1="140" x2="80" y2="140" stroke-width="1"/>
+        <line x1="20" y1="175" x2="80" y2="175" stroke-width="1"/>
+        <line x1="20" y1="210" x2="80" y2="210" stroke-width="1"/>
+        <line x1="20" y1="245" x2="80" y2="245" stroke-width="1"/>
+        <line x1="20" y1="280" x2="80" y2="280" stroke-width="1"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="hero-eyebrow fade-up">🧬 PCB Career Guide · Nagaland Edition</div>
+  <h1 class="hero-headline fade-up delay-1">
+    <em>Vivitoli</em><br>
+    Chishi's<br>
+    <span class="sub">Bioinformatics<br>Universe</span>
+  </h1>
+  <p class="hero-desc fade-up delay-2">
+    Hey Vivitoli! You picked one of the most future-proof careers on the planet. This is everything you need — from what bioinformatics actually is, to salaries, roadmap, YouTube videos, and what else you can do. Made just for you. 🌿
+  </p>
+
+  <div class="hero-chips fade-up delay-3">
+    <span class="hero-chip">🧬 DNA + Code</span>
+    <span class="hero-chip">💻 Work from Anywhere</span>
+    <span class="hero-chip">🌍 Global Jobs</span>
+    <span class="hero-chip">📈 20% Growth/yr</span>
+  </div>
+
+  <div class="hero-stats fade-up delay-4">
+    <div class="stat-card">
+      <div class="stat-num">₹35L+</div>
+      <div class="stat-label">Senior salary India</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">$110K</div>
+      <div class="stat-label">Average in USA</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">13.5%</div>
+      <div class="stat-label">Market CAGR 2030</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">2033</div>
+      <div class="stat-label">India market = ₹20K Cr</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WHAT IS BIOINFORMATICS ═════════ -->
+<section class="section what-section" id="what">
+  <div class="s-eyebrow reveal">The Basics</div>
+  <h2 class="s-title reveal">What even <em>is</em><br>Bioinformatics?</h2>
+  <p class="s-sub reveal">Okay Vivitoli, imagine if biology and coding had a baby — that baby is bioinformatics. Here's the breakdown:</p>
+
+  <div class="what-grid">
+    <div class="what-card reveal">
+      <div class="what-icon green">🧬</div>
+      <div class="what-text">
+        <h3>Biology meets Data Science</h3>
+        <p>You use computers to study DNA, proteins, genes and genomes. Instead of working in a lab with test tubes, you work on a laptop analyzing biological data using Python and R.</p>
+      </div>
+    </div>
+    <div class="what-card reveal">
+      <div class="what-icon brown">💊</div>
+      <div class="what-text">
+        <h3>Drug Discovery & Medicine</h3>
+        <p>Pharma companies like Biocon, Dr. Reddy's hire bioinformaticians to help find new drugs, understand diseases at the DNA level, and build cancer treatment models.</p>
+      </div>
+    </div>
+    <div class="what-card reveal">
+      <div class="what-icon gold">🖥️</div>
+      <div class="what-text">
+        <h3>What a Day Actually Looks Like</h3>
+        <p>Wake up, open your laptop, write Python scripts, analyze genomic sequences, build pipelines, attend team calls with biologists. AC office. No patient duties. No night shifts.</p>
+      </div>
+    </div>
+    <div class="what-card reveal">
+      <div class="what-icon green">🌏</div>
+      <div class="what-text">
+        <h3>Work from Nagaland. Earn globally.</h3>
+        <p>Remote work is huge in bioinformatics. You can work for a US or Singapore company from your room in Nagaland once you build the right skills. No migration needed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ INSPIRATION ════════════════════ -->
+<section class="section inspo-section" id="inspo">
+  <div class="s-eyebrow reveal">Fuel Your Fire</div>
+  <h2 class="s-title reveal">Why this is <em>made</em><br>for you, Vivitoli</h2>
+  <p class="s-sub reveal">You said you want to make lakhs, have time, and not grind your whole life studying. Bioinformatics checks every single box.</p>
+
+  <div class="inspo-quote reveal">
+    <p>"Anything that happens in biology in the future will have some component of bioinformatics in it. Where you can go is almost limitless."</p>
+    <cite>— Stefan Kaluziak, Northeastern University</cite>
+  </div>
+
+  <div class="inspo-cards">
+    <div class="inspo-card reveal">
+      <div class="inspo-card-head">
+        <div class="inspo-avatar">🧑‍💻</div>
+        <div>
+          <h4>Muhammad — Singapore</h4>
+          <p>Bioinformatics Scientist, Precision Medicine co.</p>
+        </div>
+      </div>
+      <p>"My day starts at 10-11am. I code in Python, sync with teams, and sometimes leave early for evening classes. No two days are the same, and I love that."</p>
+    </div>
+    <div class="inspo-card reveal">
+      <div class="inspo-card-head">
+        <div class="inspo-avatar">👩‍🔬</div>
+        <div>
+          <h4>Northeast India talent is rising</h4>
+          <p>Bioinformatics needs diversity — you're ahead of the curve</p>
+        </div>
+      </div>
+      <p>Vivitoli, very few people from Nagaland are in this field yet. That means you stand out instantly. Institutes like IIIT Hyderabad, IISc, and Manipal actively recruit from Northeast India.</p>
+    </div>
+    <div class="inspo-card reveal">
+      <div class="inspo-card-head">
+        <div class="inspo-avatar">🚀</div>
+        <div>
+          <h4>COVID proved bioinformatics saves lives</h4>
+          <p>And that it's the most essential science of our era</p>
+        </div>
+      </div>
+      <p>Bioinformatics tools designed COVID vaccines in record time. The WHO and NIH both said it was critical. You'd be building tools that literally save humanity.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SALARY ═════════════════════════ -->
+<section class="section salary-section" id="salary">
+  <div class="s-eyebrow reveal">The Money Talk</div>
+  <h2 class="s-title reveal">How many <em>lakhs</em><br>are we talking?</h2>
+  <p class="s-sub reveal">Let's be real, Vivitoli. Here's exactly what you can expect to earn.</p>
+
+  <div class="salary-hero reveal">
+    <div class="sh-label">National Average (2026)</div>
+    <div class="sh-num">₹14–19L</div>
+    <div class="sh-note">Per annum across all experience levels in India</div>
+    <div class="salary-grid">
+      <div class="salary-tile">
+        <div class="tl">Start Age</div>
+        <div class="tv">22–23 yrs</div>
+      </div>
+      <div class="salary-tile">
+        <div class="tl">Study Years</div>
+        <div class="tv">4–6 years</div>
+      </div>
+      <div class="salary-tile">
+        <div class="tl">NEET Required?</div>
+        <div class="tv">❌ No</div>
+      </div>
+      <div class="salary-tile">
+        <div class="tl">Job Growth</div>
+        <div class="tv">+20% /yr</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="salary-stages">
+    <div class="stage reveal">
+      <div class="stage-bar entry"></div>
+      <div>
+        <h4>Fresher / Entry Level</h4>
+        <p>0–3 years exp · Genomics lab, pharma, CRO firms</p>
+      </div>
+      <div class="sv">₹7–10L</div>
+    </div>
+    <div class="stage reveal">
+      <div class="stage-bar mid"></div>
+      <div>
+        <h4>Mid Level Analyst</h4>
+        <p>3–6 years · Biocon, Dr Reddy's, Syngene, Strand Life</p>
+      </div>
+      <div class="sv">₹14–19L</div>
+    </div>
+    <div class="stage reveal">
+      <div class="stage-bar senior"></div>
+      <div>
+        <h4>Senior / Principal Scientist</h4>
+        <p>6+ years · Private sector, top pharma or AI-bio startups</p>
+      </div>
+      <div class="sv">₹35–60L</div>
+    </div>
+    <div class="stage reveal">
+      <div class="stage-bar abroad"></div>
+      <div>
+        <h4>Abroad (USA / UK / Singapore)</h4>
+        <p>With AI/ML skills + 3–5 yrs exp · fully remote possible</p>
+      </div>
+      <div class="sv">$80–110K</div>
+    </div>
+  </div>
+
+  <div style="background:rgba(200,168,75,0.12);border:1px solid rgba(200,168,75,0.3);border-radius:16px;padding:16px 18px;margin-top:16px;" class="reveal">
+    <p style="font-size:12px;color:#5a4010;line-height:1.7;">
+      <strong style="color:#7a5818;">🔥 The AI Premium, Vivitoli —</strong> Analysts who can also do Machine Learning + AI for drug discovery are hitting ₹25L+ CTC at mid-level, much earlier than others. This is the skill to add.
+    </p>
+  </div>
+</section>
+
+<!-- ══ ROADMAP ════════════════════════ -->
+<section class="section roadmap-section" id="roadmap">
+  <div class="s-eyebrow reveal">Step by Step</div>
+  <h2 class="s-title reveal">Your <em>exact</em><br>roadmap, Vivitoli</h2>
+  <p class="s-sub reveal">From Class 11 Nagaland → Global Bioinformatician. No fluff.</p>
+
+  <div class="roadmap">
+
+    <div class="rm-step reveal">
+      <div class="rm-left">
+        <div class="rm-num g">1</div>
+        <div class="rm-vline"></div>
+      </div>
+      <div class="rm-body">
+        <div class="rm-phase">Right Now · Class 11–12</div>
+        <div class="rm-title">Build the base in PCB + start Python</div>
+        <div class="rm-desc">Focus on Biology, Chemistry, Maths (if you can add it). Start free Python on YouTube or Codecademy now. Even 30 mins a day puts you ahead of 90% of students.</div>
+        <div class="rm-tags">
+          <span class="rm-tag">Python basics</span>
+          <span class="rm-tag">Class 12 Biology</span>
+          <span class="rm-tag">Codecademy free</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rm-step reveal">
+      <div class="rm-left">
+        <div class="rm-num g">2</div>
+        <div class="rm-vline"></div>
+      </div>
+      <div class="rm-body">
+        <div class="rm-phase">Age 18–21 · Undergrad</div>
+        <div class="rm-title">BSc / BTech in Bioinformatics or Biotech</div>
+        <div class="rm-desc">Top picks: IIIT Hyderabad (BTech Computational Natural Sciences), Manipal, VIT, SRM, Amity, or any NIT with Biotech. Delhi University has a good BSc Bioinformatics too. No NEET needed!</div>
+        <div class="rm-tags">
+          <span class="rm-tag">IIIT Hyderabad</span>
+          <span class="rm-tag">Manipal / VIT</span>
+          <span class="rm-tag">DU BSc</span>
+          <span class="rm-tag br">No NEET</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rm-step reveal">
+      <div class="rm-left">
+        <div class="rm-num g">3</div>
+        <div class="rm-vline"></div>
+      </div>
+      <div class="rm-body">
+        <div class="rm-phase">During Undergrad</div>
+        <div class="rm-title">Learn the core skills stack</div>
+        <div class="rm-desc">Python, R, Linux/Bash, statistics, and bioinformatics tools like BLAST, GATK, and FASTQC. Take the free Genomic Data Science Specialization on Coursera (Johns Hopkins).</div>
+        <div class="rm-tags">
+          <span class="rm-tag">Python + R</span>
+          <span class="rm-tag">BLAST / GATK</span>
+          <span class="rm-tag">Coursera JHU</span>
+          <span class="rm-tag br">Linux CLI</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rm-step reveal">
+      <div class="rm-left">
+        <div class="rm-num br">4</div>
+        <div class="rm-vline" style="background:linear-gradient(to bottom,var(--br4),transparent)"></div>
+      </div>
+      <div class="rm-body">
+        <div class="rm-phase">Year 2–3 · Internship</div>
+        <div class="rm-title">Get a bioinformatics internship</div>
+        <div class="rm-desc">Apply to EMBL-EBI, IISC Bangalore, NCBS, or any pharma CRO. Biotecnika posts 5–10 bioinformatics jobs daily — internships included. This is your biggest career accelerator.</div>
+        <div class="rm-tags">
+          <span class="rm-tag br">EMBL-EBI</span>
+          <span class="rm-tag br">IISC / NCBS</span>
+          <span class="rm-tag br">CRO Internship</span>
+          <span class="rm-tag">Biotecnika.org</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rm-step reveal">
+      <div class="rm-left">
+        <div class="rm-num br">5</div>
+        <div class="rm-vline" style="background:linear-gradient(to bottom,var(--br4),transparent)"></div>
+      </div>
+      <div class="rm-body">
+        <div class="rm-phase">Age 21–23 · Masters</div>
+        <div class="rm-title">MSc Bioinformatics or Computational Biology</div>
+        <div class="rm-desc">Optional but opens senior roles faster. IIT Bombay, Manipal, or go abroad — UK (London Met, Leicester), Germany (free tuition!), or USA. With MSc, your starting package jumps to ₹10–14L.</div>
+        <div class="rm-tags">
+          <span class="rm-tag br">IIT Bombay</span>
+          <span class="rm-tag br">Germany (free)</span>
+          <span class="rm-tag br">UK / USA</span>
+          <span class="rm-tag">GATE optional</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rm-step reveal">
+      <div class="rm-left">
+        <div class="rm-num go">6</div>
+        <div class="rm-vline" style="background:linear-gradient(to bottom,var(--gold),transparent)"></div>
+      </div>
+      <div class="rm-body">
+        <div class="rm-phase">Age 23–25 · First Job</div>
+        <div class="rm-title">Land your first role at a pharma/biotech/healthtech firm</div>
+        <div class="rm-desc">Target companies: Biocon, Syngene, Strand Life Sciences, MedGenome, Eurofins, TCS Life Sciences, or health-AI startups. Even IQVIA and Parexel hire bioinformatics freshers.</div>
+        <div class="rm-tags">
+          <span class="rm-tag go">Biocon</span>
+          <span class="rm-tag go">Syngene</span>
+          <span class="rm-tag go">MedGenome</span>
+          <span class="rm-tag go">Strand Life</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rm-step reveal">
+      <div class="rm-left">
+        <div class="rm-num go">7</div>
+      </div>
+      <div class="rm-body">
+        <div class="rm-phase">Age 27–30 · Level Up</div>
+        <div class="rm-title">Add AI/ML → hit ₹25L+ or go global</div>
+        <div class="rm-desc">Vivitoli, this is your power move. Learn Machine Learning for genomics on Coursera. Apply to remote-first global companies. Or target NIH / EMBL / Wellcome Sanger in UK. Senior = ₹35–60L in India, $80–110K abroad.</div>
+        <div class="rm-tags">
+          <span class="rm-tag go">ML for Genomics</span>
+          <span class="rm-tag go">Remote Global</span>
+          <span class="rm-tag go">NIH / Wellcome</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ SKILLS ═════════════════════════ -->
+<section class="section skills-section" id="skills">
+  <div class="s-eyebrow reveal">Your Arsenal</div>
+  <h2 class="s-title reveal">Skills you'll<br><em>actually</em> need</h2>
+  <p class="s-sub reveal">Don't get overwhelmed, Vivitoli. You don't need all of these on day 1. Build them one by one.</p>
+
+  <div class="skills-grid">
+    <div class="skill-row reveal">
+      <div class="skill-head">
+        <div class="skill-name">🐍 Python Programming</div>
+        <div class="skill-level">Essential</div>
+      </div>
+      <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:100%"></div></div>
+      <div class="skill-sub">The #1 language in bioinformatics. Start with basics, then learn Biopython, pandas, NumPy.</div>
+    </div>
+    <div class="skill-row reveal">
+      <div class="skill-head">
+        <div class="skill-name">📊 R Programming</div>
+        <div class="skill-level">Essential</div>
+      </div>
+      <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:95%"></div></div>
+      <div class="skill-sub">For statistical analysis, ggplot2 visualizations, and genomic data packages like DESeq2.</div>
+    </div>
+    <div class="skill-row reveal">
+      <div class="skill-head">
+        <div class="skill-name">🔧 Linux / Bash</div>
+        <div class="skill-level">Core</div>
+      </div>
+      <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:85%"></div></div>
+      <div class="skill-sub">All bioinformatics servers run on Linux. Command line = your second home. Learn it early.</div>
+    </div>
+    <div class="skill-row reveal">
+      <div class="skill-head">
+        <div class="skill-name">🧬 Genomics Tools</div>
+        <div class="skill-level">Core</div>
+      </div>
+      <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:80%"></div></div>
+      <div class="skill-sub">BLAST, GATK, FASTQC, HISAT2, SAMtools — these are the industry standard NGS pipeline tools.</div>
+    </div>
+    <div class="skill-row reveal">
+      <div class="skill-head">
+        <div class="skill-name">📐 Statistics</div>
+        <div class="skill-level">Important</div>
+      </div>
+      <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:75%"></div></div>
+      <div class="skill-sub">p-values, normalization, hypothesis testing — your PCB background already gives you a head start here.</div>
+    </div>
+    <div class="skill-row reveal">
+      <div class="skill-head">
+        <div class="skill-name">🤖 Machine Learning</div>
+        <div class="skill-level">Power Skill</div>
+      </div>
+      <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:65%;" style="background:linear-gradient(90deg,var(--gold),#e8c060)"></div></div>
+      <div class="skill-sub">The "AI Premium" — adds ₹10–15L to your CTC. Learn after getting your first job. Sklearn, TensorFlow basics.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ YOUTUBE VIDEOS ═════════════════ -->
+<section class="section yt-section" id="videos">
+  <div class="s-eyebrow reveal">Watch & Learn</div>
+  <h2 class="s-title reveal">YouTube videos<br><em>picked</em> for you</h2>
+  <p class="s-sub reveal">Vivitoli, here are real videos to start your bioinformatics journey today. Free. No textbook required.</p>
+
+  <div class="yt-cards">
+
+    <div class="yt-card reveal">
+      <div class="yt-thumb">
+        <div class="yt-play">▶</div>
+        <div class="yt-emoji">🧬</div>
+      </div>
+      <div class="yt-info">
+        <div class="yt-channel">Intro · What is bioinformatics</div>
+        <div class="yt-title">Introduction to Bioinformatics — What It Is & Why It Matters</div>
+        <div class="yt-desc">A comprehensive intro covering biology, computer science, and statistics all in one. Perfect first video for you, Vivitoli.</div>
+        <a href="https://www.youtube.com/watch?v=lsilUbaAT-c" target="_blank" class="yt-btn">Watch on YouTube</a>
+      </div>
+    </div>
+
+    <div class="yt-card reveal">
+      <div class="yt-thumb" style="background:linear-gradient(135deg,#1a3d1e,#3b2010)">
+        <div class="yt-play">▶</div>
+        <div class="yt-emoji">🎓</div>
+      </div>
+      <div class="yt-info">
+        <div class="yt-channel">Career Guide · Jobs & Future</div>
+        <div class="yt-title">Bioinformatics Career Guide | Jobs, Skills & Future Opportunities</div>
+        <div class="yt-desc">Outcome-based career guide — practical breakdown of what jobs exist, what skills matter, and where the field is going. Must watch.</div>
+        <a href="https://www.youtube.com/watch?v=k3O6eWUiZ3A" target="_blank" class="yt-btn">Watch on YouTube</a>
+      </div>
+    </div>
+
+    <div class="yt-card reveal">
+      <div class="yt-thumb" style="background:linear-gradient(135deg,#0d2e36,#1e3320)">
+        <div class="yt-play">▶</div>
+        <div class="yt-emoji">🐍</div>
+      </div>
+      <div class="yt-info">
+        <div class="yt-channel">Coding · Beginners Welcome</div>
+        <div class="yt-title">Intro to Bioinformatics for Programmers — Just Python, No Biology Needed</div>
+        <div class="yt-desc">This series starts from zero. Prerequisites: basic Python. No prior biology needed. Perfect if you're learning Python while in Class 11.</div>
+        <a href="https://www.youtube.com/watch?v=3XFpxQF0J74" target="_blank" class="yt-btn">Watch on YouTube</a>
+      </div>
+    </div>
+
+    <div class="yt-card reveal">
+      <div class="yt-thumb" style="background:linear-gradient(135deg,#2a1a0e,#1e3320)">
+        <div class="yt-play">▶</div>
+        <div class="yt-emoji">🔬</div>
+      </div>
+      <div class="yt-info">
+        <div class="yt-channel">Future Omics · Simplified</div>
+        <div class="yt-title">Future Omics — Bioinformatics Made Easy</div>
+        <div class="yt-desc">Simplifies complex omics for everyone — students, researchers, or just curious people. Weekly videos, practical insights, beginner-friendly channel.</div>
+        <a href="https://www.youtube.com/channel/UCo39EOedHxiMBRoPwshkf2w" target="_blank" class="yt-btn">Watch Channel</a>
+      </div>
+    </div>
+
+    <div class="yt-card reveal">
+      <div class="yt-thumb" style="background:linear-gradient(135deg,#1c2a40,#1e3320)">
+        <div class="yt-play">▶</div>
+        <div class="yt-emoji">📚</div>
+      </div>
+      <div class="yt-info">
+        <div class="yt-channel">Bioinformatics.ca · Open Content</div>
+        <div class="yt-title">Bioinformatics DotCA — Full Workshop Recordings</div>
+        <div class="yt-desc">Entire bioinformatics workshops — recorded and free. Genomics, RNA-seq, single-cell analysis. This is graduate-level content, free for you to watch.</div>
+        <a href="https://www.youtube.com/@bioinformaticsdotca" target="_blank" class="yt-btn">Watch Channel</a>
+      </div>
+    </div>
+
+    <div class="yt-card reveal">
+      <div class="yt-thumb" style="background:linear-gradient(135deg,#3b1a0e,#1a2e1c)">
+        <div class="yt-play">▶</div>
+        <div class="yt-emoji">🌐</div>
+      </div>
+      <div class="yt-info">
+        <div class="yt-channel">OmicsLogic · Full Course</div>
+        <div class="yt-title">OmicsLogic: Introduction to Bioinformatics</div>
+        <div class="yt-desc">A structured intro course on bioinformatics and informatics-biology intersection. Great for understanding the field systematically before university.</div>
+        <a href="https://www.youtube.com/watch?v=otAEibvhi6U" target="_blank" class="yt-btn">Watch on YouTube</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ ALTERNATIVES ═══════════════════ -->
+<section class="section alt-section" id="alt">
+  <div class="s-eyebrow reveal">Similar Vibes</div>
+  <h2 class="s-title reveal">10 careers <em>similar</em><br>to bioinformatics</h2>
+  <p class="s-sub reveal">Vivitoli, if bioinformatics ever feels like too much or you want to pivot, here are 10 careers that use the same DNA (pun intended).</p>
+
+  <div class="alt-cards">
+
+    <div class="alt-card reveal">
+      <div class="alt-num">01</div>
+      <div class="alt-body">
+        <div class="alt-title">Computational Biologist</div>
+        <span class="alt-tag">Most Similar</span>
+        <div class="alt-desc">Develops algorithms and models to understand complex biological systems. Overlap with bioinformatics is huge — just more research-focused.</div>
+        <div class="alt-salary">₹7–15 LPA in India</div>
+      </div>
+    </div>
+
+    <div class="alt-card reveal">
+      <div class="alt-num">02</div>
+      <div class="alt-body">
+        <div class="alt-title">Genomics Data Scientist</div>
+        <span class="alt-tag">Very Similar</span>
+        <div class="alt-desc">Focuses exclusively on genomic data — genetic variations, disease susceptibility, personalized medicine. More specialized version of bioinformatics.</div>
+        <div class="alt-salary">₹10–20 LPA → $80K+ abroad</div>
+      </div>
+    </div>
+
+    <div class="alt-card reveal">
+      <div class="alt-num">03</div>
+      <div class="alt-body">
+        <div class="alt-title">Biostatistician</div>
+        <span class="alt-tag go">High Paying</span>
+        <div class="alt-desc">Applies stats to biology, drug trials, and public health. More math-heavy, less coding. Works with pharma companies to prove if drugs work.</div>
+        <div class="alt-salary">₹9–15 LPA (entry to mid)</div>
+      </div>
+    </div>
+
+    <div class="alt-card reveal">
+      <div class="alt-num">04</div>
+      <div class="alt-body">
+        <div class="alt-title">Clinical Data Scientist</div>
+        <span class="alt-tag">Similar</span>
+        <div class="alt-desc">Analyzes data from clinical trials. Very similar skills — Python, R, statistics — but in a hospital/pharma context. Great work-life balance.</div>
+        <div class="alt-salary">₹8–18 LPA</div>
+      </div>
+    </div>
+
+    <div class="alt-card reveal">
+      <div class="alt-num">05</div>
+      <div class="alt-body">
+        <div class="alt-title">Healthcare AI / ML Engineer</div>
+        <span class="alt-tag go">Highest Growth</span>
+        <div class="alt-desc">Builds AI models for diagnosing diseases, predicting patient outcomes. The hottest intersection of tech + biology right now. Explosive salary growth.</div>
+        <div class="alt-salary">₹15–40 LPA, $100K+ abroad</div>
+      </div>
+    </div>
+
+    <div class="alt-card reveal">
+      <div class="alt-num">06</div>
+      <div class="alt-body">
+        <div class="alt-title">Bioinformatics Software Developer</div>
+        <span class="alt-tag">Dev Focused</span>
+        <div class="alt-desc">Builds the tools and pipelines other bioinformaticians use. More coding, less biology. Salary on par with software engineers.</div>
+        <div class="alt-salary">₹6–21 LPA</div>
+      </div>
+    </div>
+
+    <div class="alt-card reveal">
+      <div class="alt-num">07</div>
+      <div class="alt-body">
+        <div class="alt-title">Structural Bioinformatician</div>
+        <span class="alt-tag br">Niche & High Value</span>
+        <div class="alt-desc">Studies 3D protein structures using computational methods. Works in drug discovery. Very niche — very high demand from pharma companies globally.</div>
+        <div class="alt-salary">₹12–25 LPA</div>
+      </div>
+    </div>
+
+    <div class="alt-card reveal">
+      <div class="alt-num">08</div>
+      <div class="alt-body">
+        <div class="alt-title">Epidemiological Data Analyst</div>
+        <span class="alt-tag">Post-COVID Boom</span>
+        <div class="alt-desc">Tracks disease spread, analyzes public health data. WHO, ICMR, and global health orgs hire these. Your PCB background is perfect for this.</div>
+        <div class="alt-salary">₹6–15 LPA + NGO/UN jobs</div>
+      </div>
+    </div>
+
+    <div class="alt-card reveal">
+      <div class="alt-num">09</div>
+      <div class="alt-body">
+        <div class="alt-title">Agricultural Bioinformatician</div>
+        <span class="alt-tag go">Northeast India Relevant</span>
+        <div class="alt-desc">Uses genomics to improve crops, disease resistance, and food security. Super relevant for Northeast India. ICAR actively funds this research.</div>
+        <div class="alt-salary">₹5–12 LPA + research grants</div>
+      </div>
+    </div>
+
+    <div class="alt-card reveal">
+      <div class="alt-num">10</div>
+      <div class="alt-body">
+        <div class="alt-title">Forensic Bioinformatician</div>
+        <span class="alt-tag br">Cool & Underrated</span>
+        <div class="alt-desc">Uses DNA sequencing and computational methods for criminal investigations, disaster victim identification, and wildlife crime. Government + private labs hire these.</div>
+        <div class="alt-salary">₹5–12 LPA (growing fast)</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ FOOTER ═════════════════════════ -->
+<footer>
+  <div class="foot-name"><em>Vivitoli</em> Chishi</div>
+  <div class="foot-from">📍 Nagaland, India</div>
+  <div class="foot-line"></div>
+  <p class="foot-msg">
+    Vivitoli, you're from Nagaland and you're choosing one of the most future-proof careers on earth. That's not average — that's extraordinary. The bioinformatics world is waiting for someone like you. 🌿🧬
+  </p>
+  <div class="foot-badge">
+    <span>🌱</span>
+    <span>Built just for Vivitoli · PCB to Bioinformatics · 2025</span>
+  </div>
+</footer>
+
+<script>
+// Intersection Observer for scroll reveals
+const reveals = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      e.target.style.transitionDelay = '0s';
+      e.target.classList.add('visible');
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+reveals.forEach(el => io.observe(el));
+
+// Stagger siblings
+document.querySelectorAll('.what-grid .reveal, .inspo-cards .reveal, .salary-stages .reveal, .skills-grid .reveal, .yt-cards .reveal, .alt-cards .reveal').forEach((el, i) => {
+  el.style.transitionDelay = (i % 5) * 0.08 + 's';
+});
+</script>
+</body>
+</html>
